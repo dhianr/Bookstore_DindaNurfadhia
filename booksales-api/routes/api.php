@@ -17,16 +17,16 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
 Route::middleware('auth:api')->group(function () {
-    Route::apiResource('/transactions', TransactionController::class)->only(['show', 'store', 'update']);
+    Route::apiResource('/transactions', TransactionController::class)->only(['show', 'store']);
 
     Route::middleware('role:admin')->group(function () {
-        Route::apiResource('/transactions', TransactionController::class)->only(['index', 'destroy']);
+        Route::apiResource('/transactions', TransactionController::class)->only(['index', 'update', 'destroy']);
 
-        });
-        });
         Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);
         Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);
+    });
+});
 
 Route::apiResource('/books', BookController::class)->only(['index', 'show']);
 Route::apiResource('/genres', GenreController::class)->only(['index', 'show']);

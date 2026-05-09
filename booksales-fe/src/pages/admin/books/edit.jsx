@@ -66,7 +66,7 @@ export default function BookEdit() {
       for (const key in formData) {
         if (key === "cover_photo") {
           if (formData.cover_photo instanceof File) {
-            payload.append("cover_photo", formData.cover_photo);
+            payload.append("cover_photo", formData.cover_photo)
           }
         } else {
           payload.append(key, formData[key]);
